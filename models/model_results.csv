@@ -1,0 +1,5 @@
+Model,MAE,RMSE,R2 Score
+Linear Regression,1873.27,3381.58,0.9763
+Decision Tree,1520.12,4507.62,0.9579
+Random Forest,1381.43,2927.27,0.9822
+XGBoost,1572.44,3127.38,0.9797
