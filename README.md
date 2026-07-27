@@ -299,35 +299,6 @@ python -m streamlit run app/app.py
 
 ---
 
-# 📷 Screenshots
-
-Add screenshots inside the **images/** folder and update the paths below.
-
-### Dashboard
-
-```markdown
-![Dashboard](images/dashboard.png)
-```
-
-### Prediction Page
-
-```markdown
-![Prediction](images/prediction.png)
-```
-
-### SHAP Summary Plot
-
-```markdown
-![SHAP](images/shap_summary.png)
-```
-
-### Feature Importance
-
-```markdown
-![Feature Importance](images/feature_importance.png)
-```
-
----
 
 # 📈 Future Improvements
 
