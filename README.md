@@ -1,10 +1,13 @@
 # 📈 Walmart Weekly Sales Forecasting
 
-An end-to-end Machine Learning project that predicts Walmart's weekly sales using historical sales, store, and economic data. The project covers the complete data science workflow—from data preprocessing and feature engineering to model development, explainable AI, and deployment using Streamlit.
+An end-to-end Machine Learning project that predicts Walmart's weekly sales using historical sales, store information, promotional markdowns, and macroeconomic indicators. This project demonstrates the complete machine learning lifecycle—from data preprocessing and feature engineering to model development, explainable AI (SHAP), model serialization, and deployment using Streamlit.
+
+**🔗 GitHub Repository:**  
+https://github.com/MeghanaS2002/Walmart_Sales_Forecasting
 
 ---
 
-## 📌 Project Overview
+# 📌 Project Overview
 
 Accurate sales forecasting helps retailers:
 
@@ -12,19 +15,19 @@ Accurate sales forecasting helps retailers:
 - Reduce stock shortages and overstocking
 - Optimize staffing and logistics
 - Plan promotional campaigns
-- Make data-driven business decisions
+- Support data-driven business decisions
 
-This project predicts **Weekly Sales** for Walmart stores using machine learning models and provides an interactive dashboard for making predictions.
-
----
-
-## 🎯 Problem Statement
-
-Forecast weekly sales for Walmart stores by leveraging historical sales data, store information, markdown events, and macroeconomic indicators.
+This project predicts **weekly sales for Walmart stores** using machine learning techniques and provides an interactive Streamlit dashboard for real-time predictions.
 
 ---
 
-## 📂 Project Structure
+# 🎯 Problem Statement
+
+Forecast weekly sales for Walmart stores using historical sales data, store information, markdown events, and macroeconomic indicators to improve retail planning and business decision-making.
+
+---
+
+# 📂 Project Structure
 
 ```text
 Walmart-Sales-Forecasting/
@@ -39,7 +42,6 @@ Walmart-Sales-Forecasting/
 ├── images/
 │
 ├── models/
-│   ├── random_forest_model.pkl
 │   ├── feature_columns.pkl
 │   └── model_results.csv
 │
@@ -54,21 +56,25 @@ Walmart-Sales-Forecasting/
 │   └── 08_Model_Saving.ipynb
 │
 ├── README.md
-└── requirements.txt
+├── requirements.txt
+└── .gitignore
 ```
 
 ---
 
 # 📊 Dataset
 
-The project uses four datasets:
+This project uses the Walmart Store Sales Forecasting dataset consisting of:
 
-- **train.csv**
-- **test.csv**
-- **stores.csv**
-- **features.csv**
+- train.csv
+- test.csv
+- stores.csv
+- features.csv
 
-These datasets are merged to create a single dataset used for model training.
+These datasets are merged into a single dataset used for training and evaluating machine learning models.
+
+**Dataset Source:**  
+https://www.kaggle.com/competitions/walmart-recruiting-store-sales-forecasting
 
 ---
 
@@ -88,7 +94,7 @@ These datasets are merged to create a single dataset used for model training.
 
 # 🔄 Project Workflow
 
-### 1. Data Loading
+## 1. Data Loading
 
 - Loaded multiple datasets
 - Merged datasets
@@ -97,31 +103,31 @@ These datasets are merged to create a single dataset used for model training.
 
 ---
 
-### 2. Data Cleaning
+## 2. Data Cleaning
 
 - Checked missing values
-- Removed duplicates
+- Removed duplicate records
 - Investigated negative sales
-- Outlier analysis using IQR
+- Performed outlier detection using IQR
 
 ---
 
-### 3. Exploratory Data Analysis (EDA)
+## 3. Exploratory Data Analysis (EDA)
 
 Performed visual analysis on:
 
-- Weekly Sales distribution
-- Holiday vs Non-Holiday sales
-- Monthly sales trends
-- Store-wise sales
-- Department-wise sales
-- Correlation analysis
+- Weekly Sales Distribution
+- Holiday vs Non-Holiday Sales
+- Monthly Sales Trends
+- Store-wise Sales
+- Department-wise Sales
+- Correlation Analysis
 
 ---
 
-### 4. Feature Engineering
+## 4. Feature Engineering
 
-Created several predictive features including:
+Created multiple predictive features.
 
 ### Date Features
 
@@ -139,7 +145,7 @@ Created several predictive features including:
 - Lag_2
 - Lag_4
 
-### Rolling Features
+### Rolling Statistics
 
 - Rolling_Mean_4
 - Rolling_Mean_8
@@ -156,7 +162,7 @@ Created several predictive features including:
 
 # 🤖 Machine Learning Models
 
-The following regression models were trained and compared:
+The following regression models were trained and evaluated:
 
 - Linear Regression
 - Decision Tree Regressor
@@ -171,35 +177,42 @@ The following regression models were trained and compared:
 |------|------:|------:|------:|
 | Linear Regression | 1873.27 | 3381.58 | 0.9763 |
 | Decision Tree | 1520.12 | 4507.62 | 0.9579 |
-| Random Forest | **1381.43** | **2927.27** | **0.9822** |
+| **Random Forest** | **1381.43** | **2927.27** | **0.9822** |
 | XGBoost | 1572.44 | 3127.38 | 0.9797 |
 
-**Best Model:** Random Forest Regressor
+## 🏆 Best Model
+
+**Random Forest Regressor**
+
+- MAE: **1381.43**
+- RMSE: **2927.27**
+- R² Score: **0.9822**
 
 ---
 
 # 🔍 Model Explainability
 
-SHAP (SHapley Additive exPlanations) was used to interpret model predictions.
+To improve transparency and interpretability, SHAP (SHapley Additive exPlanations) was used.
 
-Visualizations include:
+Generated visualizations include:
 
 - SHAP Summary Plot
 - SHAP Feature Importance
 - SHAP Waterfall Plot
 
-This improves transparency and helps understand how each feature influences predictions.
+These explain how each feature contributes to the model's predictions.
 
 ---
 
 # 📱 Streamlit Dashboard
 
-A user-friendly Streamlit application was developed to:
+An interactive Streamlit application was developed to:
 
 - Select store details
 - Enter business features
 - Predict weekly sales
 - Display predicted sales instantly
+- Provide a clean and user-friendly interface
 
 ---
 
@@ -207,11 +220,22 @@ A user-friendly Streamlit application was developed to:
 
 The project saves:
 
-- Trained Random Forest Model
-- Feature Columns
-- Model Evaluation Results
+- Feature Columns (`feature_columns.pkl`)
+- Model Evaluation Results (`model_results.csv`)
 
 using Joblib.
+
+---
+
+# 📌 Important Note
+
+The trained **Random Forest model (`random_forest_model.pkl`)** is **not included** in this repository because its size exceeds GitHub's **100 MB** file upload limit.
+
+To regenerate the trained model:
+
+1. Open **notebooks/08_Model_Saving.ipynb**
+2. Run all notebook cells.
+3. The trained model will be saved automatically inside the **models/** folder.
 
 ---
 
@@ -220,10 +244,32 @@ using Joblib.
 ## Clone Repository
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/MeghanaS2002/Walmart_Sales_Forecasting.git
 ```
 
----
+## Navigate to Project Folder
+
+```bash
+cd Walmart_Sales_Forecasting
+```
+
+## Create Virtual Environment (Optional)
+
+```bash
+python -m venv venv
+```
+
+### Windows
+
+```bash
+venv\Scripts\activate
+```
+
+### Linux / macOS
+
+```bash
+source venv/bin/activate
+```
 
 ## Install Dependencies
 
@@ -231,9 +277,7 @@ git clone <repository-url>
 pip install -r requirements.txt
 ```
 
----
-
-## Run Streamlit
+## Run Streamlit Application
 
 ```bash
 python -m streamlit run app/app.py
@@ -241,39 +285,59 @@ python -m streamlit run app/app.py
 
 ---
 
-# 📌 Key Features
+# ⭐ Key Features
 
 - End-to-End Machine Learning Pipeline
-- Time Series Feature Engineering
-- Model Comparison
+- Data Cleaning & Preprocessing
+- Exploratory Data Analysis
+- Advanced Feature Engineering
+- Time-Series Inspired Features
+- Multiple Model Comparison
 - Explainable AI using SHAP
-- Model Serialization
+- Model Serialization with Joblib
 - Interactive Streamlit Dashboard
 
 ---
 
 # 📷 Screenshots
 
-Add screenshots of:
+Add screenshots inside the **images/** folder and update the paths below.
 
-- Streamlit Dashboard
-- SHAP Summary Plot
-- Feature Importance
-- Model Comparison
-- Prediction Output
+### Dashboard
 
-inside the `images/` folder.
+```markdown
+![Dashboard](images/dashboard.png)
+```
+
+### Prediction Page
+
+```markdown
+![Prediction](images/prediction.png)
+```
+
+### SHAP Summary Plot
+
+```markdown
+![SHAP](images/shap_summary.png)
+```
+
+### Feature Importance
+
+```markdown
+![Feature Importance](images/feature_importance.png)
+```
 
 ---
 
 # 📈 Future Improvements
 
 - Hyperparameter tuning using Optuna
-- Time-series cross-validation
-- Automated lag feature generation
-- Model monitoring
-- Cloud deployment
-- Real-time prediction API
+- Time-Series Cross Validation
+- Automated Feature Engineering
+- Model Monitoring
+- Cloud Deployment
+- REST API Integration
+- Real-Time Sales Forecasting
 
 ---
 
@@ -281,9 +345,9 @@ inside the `images/` folder.
 
 **Meghana SI**
 
-MCA Student | Aspiring Data Scientist | Machine Learning Enthusiast
+**MCA Student | Aspiring AI/ML Engineer | Data Science Enthusiast**
 
-Skills:
+### Skills
 
 - Python
 - Machine Learning
@@ -296,4 +360,14 @@ Skills:
 
 ---
 
-## ⭐ If you found this project useful, consider giving it a Star!
+# 📄 License
+
+This project is licensed under the MIT License.
+
+---
+
+# ⭐ Support
+
+If you found this project useful, please consider **starring ⭐ this repository**.
+
+Thank you for visiting!

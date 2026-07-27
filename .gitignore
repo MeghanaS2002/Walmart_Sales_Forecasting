@@ -10,4 +10,4 @@ venv/
 Thumbs.db
 .streamlit/cache/
 *.log
-models/random_forest_model.pklgit
+models/random_forest_model.pkl
